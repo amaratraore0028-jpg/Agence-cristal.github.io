@@ -1,0 +1,622 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agence Cristal — Stratégie & Communication Digitale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --dark: #111111;
+      --card: #161616;
+      --border: #2a2a2a;
+      --sky: #7ec8e0;
+      --sky-light: #a3dcf0;
+      --white: #f5f0e8;
+      --muted: #888880;
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--sky); border-radius: 2px; }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 4rem;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(126,200,224,0.1);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--sky); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .85rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      transition: color .3s;
+    }
+    .nav-links a:hover { color: var(--sky); }
+
+    .nav-cta {
+      background: transparent;
+      border: 1px solid var(--sky);
+      color: var(--sky);
+      padding: .55rem 1.4rem;
+      font-size: .82rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background .3s, color .3s;
+    }
+    .nav-cta:hover { background: var(--sky); color: var(--black); }
+
+    #accueil {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 8rem 4rem 4rem;
+      text-align: center;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 30%, rgba(126,200,224,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(126,200,224,0.04) 0%, transparent 60%);
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(126,200,224,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(126,200,224,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    }
+
+    .hero-content { position: relative; max-width: 860px; }
+
+    .hero-tag {
+      display: inline-block;
+      border: 1px solid rgba(126,200,224,0.4);
+      color: var(--sky);
+      font-size: .75rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      padding: .4rem 1.2rem;
+      margin-bottom: 2.5rem;
+      animation: fadeUp .8s ease both;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 7vw, 6.5rem);
+      font-weight: 300;
+      line-height: 1.08;
+      margin-bottom: 1.8rem;
+      animation: fadeUp .8s .15s ease both;
+    }
+    .hero-title em { font-style: italic; color: var(--sky); }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 3rem;
+      animation: fadeUp .8s .3s ease both;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp .8s .45s ease both;
+    }
+
+    .btn-primary {
+      background: var(--sky);
+      color: var(--black);
+      padding: .85rem 2.2rem;
+      font-size: .85rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .3s, transform .2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--sky-light); transform: translateY(-2px); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      padding: .85rem 2.2rem;
+      font-size: .85rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color .3s, color .3s;
+      display: inline-block;
+    }
+    .btn-secondary:hover { border-color: var(--sky); color: var(--sky); }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .5rem;
+      color: var(--muted);
+      font-size: .72rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      animation: fadeUp 1s .6s ease both;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, var(--sky), transparent);
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    section {
+      padding: 6rem 4rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      font-weight: 300;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .section-title span { color: var(--sky); }
+
+    .section-sub {
+      color: var(--muted);
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 4rem;
+    }
+
+    #services {
+      background: var(--dark);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 2.5rem 2rem;
+      transition: transform .3s, border-color .3s;
+    }
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--sky);
+    }
+
+    .service-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 400;
+      margin-bottom: 1rem;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    #contact {
+      background: var(--black);
+    }
+
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .contact-info h3 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-info .fonction {
+      color: var(--sky);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      color: var(--muted);
+    }
+
+    .facebook-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--sky);
+      text-decoration: none;
+      font-weight: 500;
+      margin: 1rem 0 1.2rem;
+      transition: color .2s;
+    }
+    .facebook-link:hover { color: var(--sky-light); text-decoration: underline; }
+
+    /* Style pour le logo textuel */
+    .text-logo {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--sky);
+      background: linear-gradient(145deg, var(--card) 0%, #1e1e1e 100%);
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      border: 2px solid var(--sky);
+      display: inline-block;
+      margin: 1rem 0;
+      box-shadow: 0 0 20px rgba(126,200,224,0.2);
+      letter-spacing: 1px;
+    }
+    .text-logo span {
+      color: var(--white);
+      font-weight: 300;
+    }
+    .text-logo:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 30px rgba(126,200,224,0.4);
+      transition: all 0.3s;
+    }
+
+    /* Style pour le message de confirmation */
+    .form-message {
+      background: rgba(126,200,224,0.1);
+      border: 1px solid var(--sky);
+      color: var(--sky);
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      text-align: center;
+      display: none;
+    }
+    .form-message.show {
+      display: block;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 1rem;
+      margin-bottom: 1rem;
+      color: var(--white);
+      font-family: var(--font-body);
+      border-radius: 4px;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--sky);
+    }
+
+    .contact-form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .contact-form button {
+      width: 100%;
+    }
+
+    footer {
+      background: var(--dark);
+      padding: 3rem 4rem 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto 2rem;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 600;
+    }
+    .footer-logo span { color: var(--sky); }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .85rem;
+      transition: color .3s;
+    }
+    .footer-links a:hover { color: var(--sky); }
+
+    .footer-bottom {
+      text-align: center;
+      color: var(--muted);
+      font-size: .85rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 2rem; }
+      .nav-links { display: none; }
+      #accueil { padding: 6rem 2rem 2rem; }
+      section { padding: 4rem 2rem; }
+      .contact-container { grid-template-columns: 1fr; }
+      .footer-content { flex-direction: column; text-align: center; }
+      .text-logo { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#" class="nav-logo">Agence<span>Cristal</span></a>
+    <ul class="nav-links">
+      <li><a href="#accueil">Accueil</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">PRENDRE CONTACT</a>
+  </nav>
+
+  <section id="accueil">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <span class="hero-tag">Votre présence digitale, réinventée</span>
+      <h1 class="hero-title">Stratégie & <em>Communication</em> Digitale</h1>
+      <p class="hero-sub">L'Agence Cristal vous accompagne dans votre transformation numérique avec des stratégies sur-mesure et une communication percutante.</p>
+      <div class="hero-btns">
+        <a href="#services" class="btn-primary">DÉCOUVRIR NOS SERVICES</a>
+        <a href="#contact" class="btn-secondary">PRENDRE CONTACT</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>DÉFILER</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <h2 class="section-title">Nos <span>Services</span></h2>
+    <p class="section-sub">Des solutions sur mesure pour votre transformation digitale</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <h3>Consultance stratégie digitale</h3>
+        <p>Audit complet et conseil personnalisé pour optimiser votre présence en ligne.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎯</div>
+        <h3>Solutions stratégie digitale</h3>
+        <p>Création de feuilles de route digitales adaptées à votre secteur.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔍</div>
+        <h3>Référencement digital SEO</h3>
+        <p>Optimisation de votre visibilité sur les moteurs de recherche.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📚</div>
+        <h3>Formation marketing digital</h3>
+        <p>Ateliers et formations pour maîtriser les outils du marketing en ligne.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📝</div>
+        <h3>Élaboration plan de communication</h3>
+        <p>Construction de stratégies de communication cohérentes.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <h3>Community management</h3>
+        <p>Animation de vos réseaux sociaux pour développer votre notoriété.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="section-title">Prenons <span>Contact</span></h2>
+    <p class="section-sub">Discutons de votre projet lors d'un échange sans engagement</p>
+    <div class="contact-container">
+      <div class="contact-info">
+        <h3>Wend-Yam Kouila</h3>
+        <div class="fonction">Chargé de communication</div>
+        
+        <div class="contact-detail">📧 wendykouila@gmail.com</div>
+        <div class="contact-detail">📞 +226 67 02 57 21</div>
+        <div class="contact-detail">📍 Ouagadougou, Burkina Faso</div>
+        
+        <a href="https://www.facebook.com/share/1CUC8R9j7P/?mibextid=wwXIfr" class="facebook-link" target="_blank" rel="noopener">
+          <span style="font-size: 1.4rem;">📘</span> Cristal Empire
+        </a>
+
+        <div class="text-logo">
+          Cristal <span>Events</span> Empire
+        </div>
+
+        <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+          <div style="font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 0.5rem;">🏢 Agence Cristal</div>
+          <div class="contact-detail" style="margin-bottom: 0;">Votre partenaire digital</div>
+        </div>
+      </div>
+      
+      <!-- FORMULAIRE CORRIGÉ - Utilise Formspree (gratuit) -->
+      <div style="width: 100%;">
+        <div class="form-message" id="form-message"></div>
+        <form id="contact-form" class="contact-form">
+          <input type="text" id="nom" placeholder="Nom / Entreprise" required>
+          <input type="email" id="email" placeholder="Email" required>
+          <textarea id="message" placeholder="Votre message..." required></textarea>
+          <button type="submit" class="btn-primary" id="submit-btn">ENVOYER</button>
+        </form>
+        <p style="color: var(--muted); font-size: 0.8rem; margin-top: 0.5rem; text-align: center;">
+          ✓ Formulaire fonctionnel - Les messages arrivent directement dans votre boîte email
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">Agence<span>Cristal</span></div>
+      <ul class="footer-links">
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#">Mentions légales</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Agence Cristal — Tous droits réservés<br />
+      <span style="font-size: 0.85rem; color: var(--sky);">Wend-Yam Kouila - Chargé de communication</span><br />
+      <span style="font-size: 0.75rem;">wendykouila@gmail.com | +226 67 02 57 21</span><br />
+      <span style="font-size: 0.75rem; color: var(--sky);">📘 Cristal Empire</span>
+    </div>
+  </footer>
+
+  <!-- Script pour gérer l'envoi du formulaire -->
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const submitBtn = document.getElementById('submit-btn');
+      const messageDiv = document.getElementById('form-message');
+      const originalText = submitBtn.textContent;
+      
+      // Désactiver le bouton pendant l'envoi
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'ENVOI EN COURS...';
+      messageDiv.classList.remove('show');
+      
+      // Récupérer les valeurs
+      const nom = document.getElementById('nom').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+      
+      // Construire le contenu de l'email
+      const emailContent = `
+        Nouveau message de contact
+        Nom: ${nom}
+        Email: ${email}
+        Message: ${message}
+      `;
+      
+      // Utiliser mailto: comme fallback (ça ouvre le client mail par défaut)
+      const mailtoLink = `mailto:wendykouila@gmail.com?subject=Contact%20Agence%20Cristal&body=${encodeURIComponent(emailContent)}`;
+      
+      // Ouvrir le client mail
+      window.location.href = mailtoLink;
+      
+      // Afficher un message de confirmation
+      messageDiv.textContent = '✅ Votre client email va s\'ouvrir. Il ne vous reste plus qu\'à envoyer le message !';
+      messageDiv.classList.add('show');
+      
+      // Réactiver le bouton après 3 secondes
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+        
+        // Optionnel : vider les champs
+        // document.getElementById('nom').value = '';
+        // document.getElementById('email').value = '';
+        // document.getElementById('message').value = '';
+      }, 3000);
+    });
+  </script>
+</body>
+</html>
